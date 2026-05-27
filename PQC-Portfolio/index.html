@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SME PQC Migration Readiness Framework | Babatunde Oladoja</title>
+  <style>
+    :root {
+      --navy: #0B1F33;
+      --blue: #1F77B4;
+      --light-blue: #DCEEFF;
+      --grey: #F3F4F6;
+      --text: #111827;
+      --muted: #4B5563;
+      --border: #D1D5DB;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--grey);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 42px 36px;
+      box-shadow: 0 12px 28px rgba(11, 31, 51, 0.18);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--light-blue);
+      font-size: 17px;
+      max-width: 860px;
+    }
+
+    .meta {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: rgba(220, 238, 255, 0.12);
+      color: var(--light-blue);
+      border: 1px solid rgba(220, 238, 255, 0.3);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-top: 24px;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.05);
+    }
+
+    .section h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+
+    .section p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      background: var(--light-blue);
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 112px;
+      border: 1px solid #C7E3FF;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .method-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .method-list li {
+      padding: 14px 16px;
+      background: var(--grey);
+      border-left: 5px solid var(--blue);
+      border-radius: 10px;
+      color: var(--text);
+    }
+
+    .framework {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .phase-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #FAFAFA;
+    }
+
+    .phase-card h3 {
+      color: var(--blue);
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .phase-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .screenshot-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      display: block;
+      background: var(--grey);
+    }
+
+    .screenshot-card .caption {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+    }
+
+    .button.primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .button.secondary {
+      background: white;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .stats, .framework, .grid-2, .screenshots {
+        grid-template-columns: 1fr;
+      }
+
+      .hero, .section {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <h1>SME Post-Quantum Cryptography Migration Readiness Framework</h1>
+      <p>
+        A Power BI reporting and analytics project translating complex PQC research into a structured readiness framework for SMEs.
+      </p>
+      <div class="meta">
+        <span class="pill">Power BI</span>
+        <span class="pill">Business Analytics</span>
+        <span class="pill">Cybersecurity Research</span>
+        <span class="pill">MCDA Scoring</span>
+        <span class="pill">Evidence Synthesis</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Project Summary</h2>
+      <p>
+        This project transformed PQC roadmaps, standards, practitioner publications, and research literature into an evidence-based SME migration readiness framework. The dashboard demonstrates a complete reporting workflow: evidence collection, document scoring, insight extraction, prioritisation, and final framework development.
+      </p>
+      <p>
+        The final framework organizes migration readiness into four practical phases: Prepare, Assess, Implement, and Govern.
+      </p>
+
+      <div class="stats">
+        <div class="stat-card"><strong>52</strong><span>Documents Reviewed</span></div>
+        <div class="stat-card"><strong>17</strong><span>Selected Documents</span></div>
+        <div class="stat-card"><strong>556</strong><span>Extracted Insights</span></div>
+        <div class="stat-card"><strong>73</strong><span>Prioritised Insights</span></div>
+        <div class="stat-card"><strong>4</strong><span>Framework Phases</span></div>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div>
+        <h2>Methodology</h2>
+        <p>
+          The project used a structured analytical workflow to convert unstructured technical and policy documents into decision-ready reporting outputs.
+        </p>
+        <ul class="method-list">
+          <li><strong>Document Register:</strong> Catalogued 52 PQC-related documents by category, source, year, SME relevance, and topic.</li>
+          <li><strong>MCDA Scoring:</strong> Ranked documents using SME relevance, practical usefulness, clarity, and coverage.</li>
+          <li><strong>Insight Extraction:</strong> Extracted and categorized migration insights across Prepare, Assess, Implement, and Govern phases.</li>
+          <li><strong>Prioritisation:</strong> Prioritised final insights using migration importance and SME practicality.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Reporting Value</h2>
+        <p>
+          The dashboard shows how complex cybersecurity research can be transformed into executive-ready analytics, visual summaries, structured recommendations, and a practical decision framework.
+        </p>
+        <p>
+          It demonstrates reporting skills in data preparation, evidence synthesis, dashboard design, analytical storytelling, and stakeholder-focused communication.
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="PQC_Dashboard_Preview.pdf" target="_blank">View PDF Preview</a>
+          <a class="button secondary" href="mailto:ladohja@gmail.com">Request PBIX File</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Framework Output</h2>
+      <p>
+        The final readiness framework is structured around four phases that help SMEs understand what to do before, during, and after PQC migration planning.
+      </p>
+      <div class="framework">
+        <div class="phase-card">
+          <h3>Prepare</h3>
+          <p>Governance, leadership, awareness, planning, crypto-agility foundations, and early readiness activities.</p>
+        </div>
+        <div class="phase-card">
+          <h3>Assess</h3>
+          <p>Cryptographic inventory, dependency mapping, quantum risk review, system feasibility, and baseline documentation.</p>
+        </div>
+        <div class="phase-card">
+          <h3>Implement</h3>
+          <p>Phased migration, pilot testing, vendor coordination, infrastructure modernization, and quality assurance.</p>
+        </div>
+        <div class="phase-card">
+          <h3>Govern</h3>
+          <p>Monitoring, policy updates, standards tracking, compliance, workforce training, and stakeholder reporting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Power BI Dashboard Preview</h2>
+      <div class="screenshots">
+        <div class="screenshot-card">
+          <img src="images/executive-overview.png" alt="Executive Overview dashboard screenshot" />
+          <div class="caption">Executive Overview</div>
+        </div>
+        <div class="screenshot-card">
+          <img src="images/evidence-base.png" alt="Evidence Base dashboard screenshot" />
+          <div class="caption">Document Evidence Base and MCDA Scoring</div>
+        </div>
+        <div class="screenshot-card">
+          <img src="images/insight-extraction.png" alt="Insight Extraction dashboard screenshot" />
+          <div class="caption">Insight Extraction and Phase Analysis</div>
+        </div>
+        <div class="screenshot-card">
+          <img src="images/prioritisation.png" alt="Prioritisation dashboard screenshot" />
+          <div class="caption">Insight Prioritisation and Decision Readiness</div>
+        </div>
+        <div class="screenshot-card">
+          <img src="images/sme-framework.png" alt="SME Framework dashboard screenshot" />
+          <div class="caption">SME PQC Migration Framework</div>
+        </div>
+        <div class="screenshot-card">
+          <img src="images/theme-breakdown.png" alt="Theme Breakdown dashboard screenshot" />
+          <div class="caption">Migration Theme Breakdown</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tools and Skills Demonstrated</h2>
+      <p>
+        Power BI Desktop, Excel, DAX measures, dashboard design, MCDA scoring, evidence synthesis, LLM-assisted insight extraction, data categorization, prioritisation logic, cybersecurity research, stakeholder reporting, and business communication.
+      </p>
+    </section>
+
+    <p class="footer">Created by Babatunde Oladoja | Reporting Analyst / Business Analytics Portfolio</p>
+  </main>
+</body>
+</html>
